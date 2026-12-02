@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>保险库</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="pop-head">
+      <span class="name"><span class="dot"></span>网址与账号保险库</span>
+      <button id="openManager" class="btn ghost tiny">管理全部</button>
+    </div>
+
+    <div id="lockBox" class="pop-lock" hidden>
+      <p id="lockTip">输入主密码解锁</p>
+      <input id="pw" class="field" type="password" placeholder="主密码" autocomplete="off" />
+      <button id="unlockBtn" class="btn primary" type="button">解锁</button>
+      <p id="lockErr" class="err"></p>
+    </div>
+
+    <div id="mainBox" hidden>
+      <div class="pop-search">
+        <input id="q" class="field" placeholder="搜索 名称 / 网址 / 账号" autocomplete="off" />
+      </div>
+      <div id="list" class="pop-list"></div>
+    </div>
+
+    <div class="pop-foot">
+      <span id="footCount">—</span>
+      <span>Alt+Shift+V 打开管理页</span>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "网址与账号保险库",
+  "version": "1.0.0",
+  "description": "本地加密管理收藏的网址与登录账号，一键打开并自动登录。",
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "网址与账号保险库"
+  },
+  "options_page": "manager.html",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "clipboardWrite",
+    "favicon",
+    "alarms"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "open-manager": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "打开保险库管理页"
+    }
+  }
+}

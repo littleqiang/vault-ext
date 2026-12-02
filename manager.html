@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>网址与账号保险库</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <div id="lockScreen" class="lock" hidden>
+      <form id="lockForm" autocomplete="off">
+        <h1 id="lockTitle">解锁保险库</h1>
+        <p id="lockHint">输入主密码。忘记主密码无法找回，只能清空重建。</p>
+        <input id="pw" class="field" type="password" placeholder="主密码" autocomplete="off" />
+        <input id="pw2" class="field" type="password" placeholder="再次输入主密码" hidden />
+        <button id="lockBtn" class="btn primary" type="submit">解锁</button>
+        <p id="lockErr" class="err"></p>
+        <button id="resetBtn" class="btn ghost" type="button" hidden>没有密码了？清空重建</button>
+      </form>
+    </div>
+
+    <div id="app" class="app" hidden>
+      <aside class="side">
+        <div class="brand"><span class="dot"></span>网址与账号保险库</div>
+        <div class="side-title"><span>分组</span><button id="addGroup" class="btn ghost tiny">+ 新建</button></div>
+        <div id="groupList"></div>
+        <div class="side-foot">
+          <label>
+            自动锁定
+            <select id="autolock">
+              <option value="5">5 分钟</option>
+              <option value="15">15 分钟</option>
+              <option value="30">30 分钟</option>
+              <option value="60">60 分钟</option>
+              <option value="0">不锁定</option>
+            </select>
+          </label>
+          <div class="row">
+            <button id="exportBtn" class="btn">导出</button>
+            <button id="importBtn" class="btn">导入</button>
+          </div>
+          <div class="row">
+            <button id="lockBtn2" class="btn">立即锁定</button>
+            <button id="wipeBtn" class="btn danger">清空</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="list">
+        <div class="list-head">
+          <input id="search" class="field" placeholder="搜索 名称 / 网址 / 账号 / 备注（Ctrl+K）" />
+          <button id="addEntry" class="btn primary">+ 新增</button>
+        </div>
+        <div id="entryList" class="list-body"></div>
+      </main>
+
+      <section id="detail" class="detail" hidden>
+        <h2>条目详情</h2>
+        <input id="dTitle" class="field" placeholder="名称，例如 公司邮箱" />
+        <input id="dUrl" class="field" placeholder="网址，例如 https://mail.example.com" />
+        <select id="dGroup" class="field"></select>
+        <input id="dUser" class="field" placeholder="账号 / 邮箱 / 手机号" autocomplete="off" />
+        <div class="label">密码</div>
+        <div class="field-row">
+          <input id="dPass" class="field" type="password" placeholder="未保存" autocomplete="off" />
+          <button id="togglePass" class="btn tiny" title="显示 / 隐藏明文">显示</button>
+          <button id="copyPass" class="btn tiny" title="复制密码">复制</button>
+        </div>
+        <textarea id="dNote" class="field" placeholder="备注（可留空）"></textarea>
+        <label class="check"><input id="dAuto" type="checkbox" /> 填写后自动点登录</label>
+        <details class="adv">
+          <summary>高级：自定义选择器（站点识别不到表单时用）</summary>
+          <div class="stack">
+            <input id="dSelUser" class="field" placeholder="账号输入框，如 #loginname" />
+            <input id="dSelPass" class="field" placeholder="密码输入框，如 #password" />
+            <input id="dSelSubmit" class="field" placeholder="登录按钮，如 button.submit" />
+          </div>
+        </details>
+        <p class="hint">
+          密码加密保存在本机，只有解锁后点击「显示」才会解密。自动登录只在网址同源时执行。
+        </p>
+        <div class="actions">
+          <button id="openBtn" class="btn">打开</button>
+          <button id="loginBtn" class="btn primary">打开并登录</button>
+        </div>
+        <div class="actions">
+          <button id="deleteBtn" class="btn danger">删除此条</button>
+        </div>
+      </section>
+    </div>
+
+    <input id="importFile" type="file" accept="application/json,.json" hidden />
+    <script type="module" src="manager.js"></script>
+  </body>
+</html>
