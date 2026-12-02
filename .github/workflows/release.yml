@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 校验 manifest 版本与 tag 一致
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          manifest=$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")
+          echo "tag=$tag manifest=$manifest"
+          if [ "$tag" != "$manifest" ]; then
+            echo "::error::manifest.json 版本 ($manifest) 与 tag ($tag) 不一致"
+            exit 1
+          fi
+
+      - name: 打包扩展
+        run: |
+          mkdir -p build/vault-ext
+          cp -r manifest.json background.js manager.html manager.js \
+                popup.html popup.js popup.css ui.css lib icons build/vault-ext/
+          cd build
+          zip -qr "../vault-ext-${GITHUB_REF_NAME}.zip" vault-ext
+          cd ..
+          unzip -l "vault-ext-${GITHUB_REF_NAME}.zip" | head -20
+
+      - name: 创建 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          draft: false
+          generate_release_notes: true
+          body: |
+            ## 安装
+
+            1. 下载下方 `vault-ext-${{ github.ref_name }}.zip` 并解压
+            2. 打开 `chrome://extensions/`，开启右上角「开发者模式」
+            3. 点「加载已解压的扩展程序」，选择解压出来的 `vault-ext` 文件夹
+
+            也可以直接克隆仓库后加载仓库根目录。
+          files: vault-ext-${{ github.ref_name }}.zip

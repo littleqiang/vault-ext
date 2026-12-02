@@ -44,6 +44,8 @@
 3. 点「加载已解压的扩展程序」，选择仓库根目录
 4. 固定到工具栏，首次打开设置**主密码**
 
+不想 clone 的话，也可以从 [Releases](https://github.com/littleqiang/vault-ext/releases) 下载最新的 zip，解压后加载解压出的文件夹。
+
 无需 `npm install`，无需打包。
 
 ## 使用
